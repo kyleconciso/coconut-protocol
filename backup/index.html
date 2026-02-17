@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Defense: The Final Protocol</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="fx-layer" id="fx"></div>
+
+    <div class="arena">
+        <!-- PANEL OF PANELISTS -->
+        <div class="panel-row" id="panel-row">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- PERSISTENT QUESTION BOX -->
+        <div class="question-box" id="q-box">
+            <div class="q-label">CURRENT INQUIRY</div>
+            <div class="type-icon" id="q-icon">❓</div>
+            <div class="q-text" id="q-text">Waiting for panel...</div>
+        </div>
+    </div>
+
+    <!-- PLAYER CONTROLS -->
+    <div class="dashboard">
+        <div class="stats-bar">
+            <div class="resource">
+                <span>CONFIDENCE</span>
+                <div class="res-bar-container"><div class="hp-bar player-hp" id="hp-bar" style="width: 100%;"></div></div>
+                <span id="hp-val">100</span>
+            </div>
+            <div style="color:var(--accent);">ROUND <span id="round-val">1</span></div>
+            <div class="resource">
+                <span>COGNITIVE LOAD</span>
+                <div class="res-bar-container"><div class="hp-bar player-mp" id="mp-bar" style="width: 100%;"></div></div>
+                <span id="mp-val">10/10</span>
+            </div>
+        </div>
+
+        <div class="play-area">
+            <!-- CARDS -->
+            <div class="hand" id="hand"></div>
+            
+            <!-- SPECIAL ABILITY -->
+            <div style="border-left: 2px solid #333; padding-left: 20px; height: 100%; display: flex; align-items: center;">
+                <button class="advisor-btn" id="advisor-btn" title="Spend 4 MP to find the perfect answer">
+                    <span style="font-size:1.5rem">🎓</span>
+                    CONSULT<br>ADVISOR
+                    <span style="font-size:0.7rem; color: #93c5fd; margin-top:2px;">(4 MP)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- START MODAL -->
+    <div id="start-modal" class="modal" style="display:flex;">
+        <h1 style="color:var(--primary); font-family: 'JetBrains Mono'; font-size: 3rem; text-transform: uppercase;">The Coconut<br>Protocol</h1>
+        <p style="color:#aaa; max-width: 500px; text-align: center; line-height: 1.6;">
+            <strong>MISSION:</strong> Defend your MobileViTv3 thesis against 3 Randomized Panelists.<br><br>
+            🃏 <strong>Match Symbols:</strong> Use cards that match the question icon for critical hits.<br>
+            🎓 <strong>Consult Advisor:</strong> Stuck? Spend MP to draw the perfect counter.<br>
+            🧠 <strong>Minigames:</strong> Complete visual challenges to prove your data.
+        </p>
+        <button class="btn" id="start-btn">START DEFENSE</button>
+    </div>
+
+    <!-- MINIGAME MODAL -->
+    <div id="minigame-modal" class="modal">
+        <!-- Content injected dynamically -->
+    </div>
+
+    <script type="module">
+        import { game } from './js/game.js';
+        
+        document.getElementById('start-btn').onclick = () => game.init();
+        document.getElementById('advisor-btn').onclick = () => game.consultAdvisor();
+    </script>
+</body>
+</html>
